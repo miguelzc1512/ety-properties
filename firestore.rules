@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function userDoc() {
+      return get(/databases/$(db)/documents/users/$(request.auth.uid)).data;
+    }
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return isSignedIn() && userDoc().role == 'admin';
+    }
+    function isUser() {
+      return isSignedIn() && userDoc().role == 'user';
+    }
+    function isVisitor() {
+      return isSignedIn() && userDoc().role == 'visitor';
+    }
+    function canReadProperty(propId) {
+      return isAdmin()
+        || (isUser() && resource.data.ownerUid == request.auth.uid)
+        || (isVisitor() && (propId in (userDoc().allowedPropertyIds || [])));
+    }
+    function canWriteProperty(propId) {
+      // admin siempre; user si es owner; visitor si está en su lista (solo si quieres que también edite)
+      return isAdmin()
+        || (isUser() && resource.data.ownerUid == request.auth.uid)
+        || (isVisitor() && (propId in (userDoc().allowedPropertyIds || [])));
+    }
+
+    match /properties/{propertyId} {
+      allow read: if canReadProperty(propertyId);
+      allow create: if isAdmin() || isUser();
+      allow update, delete: if canWriteProperty(propertyId);
+    }
+
+    match /users/{uid} {
+      // admin puede ver todo; cada usuario puede ver su doc
+      allow read: if isAdmin() || (isSignedIn() && uid == request.auth.uid);
+      // admin actualiza; el propio usuario puede actualizar algunos campos no sensibles si quieres (simplificado)
+      allow update: if isAdmin() || (isSignedIn() && uid == request.auth.uid);
+      allow delete: if isAdmin();
+      allow create: if isAdmin(); // los usuarios se crean por CF
+    }
+
+    match /leads/{leadId} {
+      allow create: if true; // público (desde el sitio)
+      allow read: if isAdmin(); // si quieres exponer a owners: añade condición por ownerUid del propertyId
+      allow update, delete: if false;
+    }
+  }
+}

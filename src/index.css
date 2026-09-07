@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tipografía por defecto del documento */
+:root {
+  --ety-primary: #003c56;
+  --ety-sand:    #f2e6da;
+  --ety-fog:     #e6e5e5;
+  --ety-white:   #ffffff;
+
+  /* 👇 Color de fondo global de la página */
+  --page-bg:     #003C56; /* <-- cambia este valor al color que quieras */
+}
+
+html, body {
+  @apply font-body text-[15px] leading-7 text-[#1f2937];
+  /* 👇 Aplica el fondo global y asegura alto mínimo */
+  background-color: var(--page-bg);
+  min-height: 100%;
+}
+h1, h2, h3, h4 { @apply font-heading tracking-tight; }
+small, footer { @apply font-heading; }
+
+/* Tipografía global */
+body { font-family: Manrope, "Noto Sans", ui-sans-serif, system-ui, sans-serif; }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'GRAD' 0, 'opsz' 24; }
+
+:root{
+  --header-h: 64px;  /* fallback */
+  --footer-h: 56px;  /* fallback */
+}

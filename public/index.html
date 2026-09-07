@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ETY Properties — En construcción</title>
+  <meta name="theme-color" content="#F2E6DA" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Raleway:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --beige:#F2E6DA; /* fondo */
+      --navy:#003C56;  /* marca */
+      --ink:#0B1B2B;   /* texto */
+      --muted:#6B7280; /* secundario */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background:var(--beige);
+    }
+
+    .container{
+      min-height:100%;
+      display:grid;
+      place-items:center;
+      padding:40px 20px;
+    }
+
+    .stack{
+      width:min(720px, 100%);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:20px;
+      text-align:center;
+    }
+
+    .brand img{
+      height:72px;
+      width:auto;
+    }
+
+    h1{
+      margin:0;
+      font-family: "Raleway", sans-serif; /* título en Raleway */
+      font-weight:800;
+      font-size:clamp(26px,4.4vw,42px);
+      line-height:1.2;
+      color:var(--navy);
+    }
+
+    p.lead{
+      margin:0;
+      font-size:clamp(14px,2.2vw,18px);
+      color:var(--muted);
+      max-width:58ch;
+    }
+
+    footer{
+      position:fixed;
+      left:0; right:0; bottom:0;
+      display:flex; justify-content:center; align-items:center;
+      padding:12px 20px;
+      font-size:12px; color:#6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main class="stack" role="status" aria-live="polite">
+      <div class="brand">
+        <img src="./Isotipo-Azul.svg" alt="ETY Properties" />
+      </div>
+
+      <h1>Estamos construyendo una mejor experiencia</h1>
+      <p class="lead">
+        Nuestro sitio se encuentra en construcción. Muy pronto podrás consultar los listados y servicios de ETY PROPERTIES en un espacio renovado.
+      </p>
+    </main>
+  </div>
+
+  <footer>
+    © <span id="y"> </span>  ETY PROPERTIES 
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+[
+  {
+    "origin": ["http://localhost:5173", "https://ety-properties.com"],
+    "method": ["GET", "POST", "PUT", "DELETE", "HEAD"],
+    "responseHeader": ["Content-Type", "Authorization", "x-goog-meta-*"],
+    "maxAgeSeconds": 3600
+  }
+]

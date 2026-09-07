@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>¡Gracias por contactarnos!</title>
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body, table, td, p { margin:0; padding:0; }
+    img { border:0; line-height:100%; outline:none; text-decoration:none; display:block; }
+    table { border-collapse:collapse; }
+    .btn:hover { opacity:.92; }
+    @media (max-width:640px){
+      .container{width:100%!important}
+      .px{padding-left:16px!important;padding-right:16px!important}
+      .stack td{display:block;width:100%!important}
+    }
+  </style>
+</head>
+<body style="background:#f5f7f9; font-family:Poppins,Arial,sans-serif; color:#0B1B2B;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f7f9; padding:24px 0;">
+    <tr>
+      <td align="center">
+        <table class="container" role="presentation" width="640" cellpadding="0" cellspacing="0" style="background:#ffffff; border-radius:14px; overflow:hidden;">
+          <!-- HEADER -->
+          <tr>
+            <td style="background:#003C56; padding:20px 24px;">
+              {{#if brand.logoUrl}}
+              <img
+                src="{{brand.logoUrl}}"
+                alt="{{brand.name}}"
+                height="48"
+                style="display:block; height:48px; width:auto;"
+              >
+              {{/if}}
+            </td>
+          </tr>
+
+          <!-- HERO -->
+          {{#if property.heroUrl}}
+          <tr>
+            <td>
+              <img src="{{property.heroUrl}}" alt="Imagen de la propiedad" width="640" style="width:100%; height:auto; max-height:260px; object-fit:cover;">
+            </td>
+          </tr>
+          {{/if}}
+
+          <!-- CONTENIDO -->
+          <tr>
+            <td class="px" style="padding:26px 28px;">
+              <h1 style="margin:0 0 8px 0; font-weight:800; font-size:24px; color:#003C56;">
+                ¡Hola{{#if lead.name}} {{lead.name}}{{/if}}!
+              </h1>
+
+              <p style="margin:0 0 14px 0; color:#334155; line-height:1.62;">
+                Hemos recibido tu solicitud de contacto sobre
+                <strong>{{property.title}}</strong>.
+                Nuestro equipo se pondrá en contacto contigo a la brevedad.
+              </p>
+
+              {{#if property.address}}
+                <p style="margin:0; font-weight:600;">Ubicación:</p>
+                <p style="margin:4px 0 12px 0; color:#334155;">{{property.address}}</p>
+              {{/if}}
+
+              <!-- TUS DATOS -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+                style="margin-top:18px; background:#F8FAFC; border:1px solid #E5E7EB; border-radius:10px;">
+                <tr>
+                  <td style="padding:14px 18px;">
+                    <p style="margin:0 0 8px 0; font-weight:600;">Tus datos</p>
+                    {{#if lead.name}}
+                      <p style="margin:0; color:#334155;"><strong>Nombre:</strong> {{lead.name}}</p>
+                    {{/if}}
+                    {{#if lead.email}}
+                      <p style="margin:4px 0 0 0; color:#334155;">
+                        <strong>Correo:</strong>
+                        <a href="mailto:{{lead.email}}" style="color:#003C56;">{{lead.email}}</a>
+                      </p>
+                    {{/if}}
+                    {{#if lead.phone}}
+                      <p style="margin:4px 0 0 0; color:#334155;"><strong>Teléfono:</strong> {{lead.phone}}</p>
+                    {{/if}}
+                  </td>
+                </tr>
+              </table>
+
+              <!-- BOTÓN VER FICHA -->
+              {{#if property.url}}
+              <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:18px;">
+                <tr><td>
+                  <a href="{{property.url}}" target="_blank" class="btn"
+                    style="display:inline-block; background:#003C56; color:#fff;
+                           text-decoration:none; padding:12px 18px;
+                           border-radius:10px; font-weight:700;">
+                    Ver ficha
+                  </a>
+                </td></tr>
+              </table>
+              {{/if}}
+
+              <p style="margin:20px 0 0 0; color:#6B7280; font-size:12px;">
+                Este es un mensaje automático de confirmación.
+                Si no solicitaste información, ignora este correo.
+              </p>
+            </td>
+          </tr>
+
+          <!-- FOOTER -->
+          <tr>
+            <td style="background:#F2E6DA; color:#003C56; padding:14px 22px; font-size:12px;">
+              © {{year}} {{brand.name}}
+              {{#if brand.emailFrom}}
+              <span style="float:right; color:#003C56;">{{brand.emailFrom}}</span>
+              {{/if}}
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
